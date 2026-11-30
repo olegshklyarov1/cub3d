@@ -6,7 +6,7 @@
 /*   By: olshklya <olshklya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 17:43:00 by olshklya          #+#    #+#             */
-/*   Updated: 2026/11/11 17:27:24 by olshklya         ###   ########.fr       */
+/*   Updated: 2026/11/24 15:45:34 by olshklya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,23 @@
 
 #define WIN_W 1280
 #define WIN_H 720
+# include <stdlib.h>
+# include <stdio.h>
+# include <unistd.h>
+# include <fcntl.h>
+# include <math.h>
+# include "../libft/libft.h"
+# include "../mlx/mlx.h"
+
+# define WIN_W 1280
+# define WIN_H 720
+# define KEY_ESC	65307
+# define KEY_W		119
+# define KEY_A		97
+# define KEY_S		115
+# define KEY_D		100
+# define KEY_LEFT	65361
+# define KEY_RIGHT	65363
 
 typedef enum e_dir { NO, SO, EA, WE } t_dir;
 typedef enum e_conf { tNO, tSO, tEA, tWE, cF, cC } t_conf;
@@ -77,6 +94,27 @@ typedef struct s_tex {
   int width;
   int height;
 } t_tex;
+typedef struct s_ray
+{
+	double	camera_x;
+	double	dir_x;
+	double	dir_y;
+	int	map_x;
+	int	map_y;
+	double	side_dist_x;
+	double	side_dist_y;
+	double	delta_dist_x;
+	double	delta_dist_y;
+	double	perp_dist;
+	int	step_x;
+	int	step_y;
+	int	side;
+	int	line_h;
+	int	draw_start;
+	int	draw_end;
+	int tex_x;
+	double	wall_x;
+}	t_ray;
 
 typedef struct s_map {
   char **grid;
@@ -122,4 +160,23 @@ int check_path(t_cub cub);
 void free_tex(t_cub *cub);
 char *cleanN(char *line);
 int prcs_conf(t_cub *cub, char *path);
+#endif
+
+//init
+
+void	init_data(t_cub *cub);
+void	init_img(t_img *img);
+void	init_ray(t_ray *ray);
+int		init_mlx(t_cub *cub);
+void	setup_hooks(t_cub *cub);
+int		init_textures(t_cub *cub);
+void	free_textures(t_cub *cub);
+
+int		key_press(int key, t_cub *cub);
+int		key_release(int key, t_cub *cub);
+int		close_window(t_cub *cub);
+int		render(t_cub *cub);
+void	put_pixel(t_img *img, int x, int y, int color);
+void	clean_exit(t_cub *cub, int code);
+
 #endif
