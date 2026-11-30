@@ -135,21 +135,37 @@ t_map load_map(const char *path) {
     return (free_map(&map), init_map(&map), map);
   return (map);
 }
+
+void free_all(t_cub *cub) {
+  free_map(&cub->map);
+  if (cub->tex->path)
+    free_tex(cub);
+}
 int pars_cub(t_cub *cub, char *path) {
   if (!check_extension(path))
     return (write(2, "Error\nMap must have .cub extension\n", 35), 0);
   cub->map = load_map(path);
   if (!cub->map.grid)
     return (write(2, "Error\nCannot load map\n", 22), 0);
-  if (!check_chars(cub->map))
-    return (free_map(&cub->map),
-            write(2, "Error\nInvalid map characters\n", 29), 0);
-  if (!find_player(&cub->player, &cub->map))
-    return (free_map(&cub->map), write(2, "Error\nNo Player Found\n", 22), 0);
-  if (!check_map(cub))
-    return (free_map(&cub->map), write(2, "Error\nNeed closed map\n", 22), 0);
-  if (!prcs_conf(cub, path))
-    return (free_map(&cub->map), free_tex(cub),
-            write(2, "Error\nNo valid conf\n", 20), 0);
+  if (!check_chars(cub->map)) {
+    free_all(cub);
+    return (write(2, "Error\nInvalid map characters\n", 29), 0);
+  }
+  if (!find_player(&cub->player, &cub->map)) {
+    free_all(cub);
+    return (write(2, "Error\nNo Player Found\n", 22), 0);
+  }
+  if (!check_map(cub)) {
+    free_all(cub);
+    return (write(2, "Error\nNeed closed map\n", 22), 0);
+  }
+  if (!prcs_conf(cub, path)) {
+    free_all(cub);
+    return (write(2, "Error\nNo valid conf\n", 20), 0);
+  }
+  if (!check_path(cub)) {
+    free_all(cub);
+    return (write(2, "Error\nno valid texture\n", 23));
+  }
   return (1);
 }
