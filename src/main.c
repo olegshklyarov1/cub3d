@@ -25,7 +25,7 @@ int main(int argc, char **argv) {
   ret = pars_cub(&cub, argv[1]);
   free_map(&cub.map);
   free_tex(&cub);
-  return (ret == 1 ? 0 : 1);
+
 } /*void print_map(t_map *map) {
    int i;
 
