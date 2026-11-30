@@ -7,7 +7,7 @@ int check_path(t_cub cub) {
   i = 0;
   while (i < 4) {
     fd = open(cub.tex[i].path, O_RDONLY);
-    if (fd != -1) {
+    if (fd == -1) {
       return (0);
     }
     close(fd);

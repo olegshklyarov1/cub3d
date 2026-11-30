@@ -12,13 +12,25 @@ char *cleanN(char *line) {
 }
 int check_map(t_cub *cub) {
   char **tgrid;
+  int x, y;
 
+  x = 0;
+  y = 0;
   tgrid = dup_grid(cub->map);
   if (!tgrid)
     return (0);
-  if (!floodfill(cub->map, tgrid, cub->player.pos_x, cub->player.pos_y)) {
-    free_tgrid(tgrid, cub->map.height);
-    return (0);
+  while (y < cub->map.height) {
+    while (x < cub->map.width) {
+      if (tgrid[y][x] == '0') {
+        if (!floodfill(cub->map, tgrid, x, y)) {
+          free_tgrid(tgrid, cub->map.height);
+          return (0);
+        }
+      }
+      x++;
+    }
+    x = 0;
+    y++;
   }
   free_tgrid(tgrid, cub->map.height);
   return (1);
