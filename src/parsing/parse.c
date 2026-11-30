@@ -56,30 +56,28 @@ int count_map(const char *path, int *height, int *width) {
   close(fd);
   return (1);
 }
-
 void free_map(t_map *map) {
   int y;
 
-  y = 0;
   if (!map)
     return;
+  y = 0;
   while (y < map->height) {
-    if (map->grid[y])
-      free(map->grid[y]);
+    free(map->grid[y]);
     y++;
   }
   free(map->grid);
-  free(map);
+  map->grid = NULL;
 }
-
 int cpy_map(t_map *map, char *line, int i) {
   int n;
   int len;
+
   n = 0;
   len = ft_strlen(line);
   if (len > 0 && line[len - 1] == '\n')
-    len = len - 1;
-  map->grid[i] = malloc(sizeof(char) * map->width + 1);
+    len--;
+  map->grid[i] = malloc(sizeof(char) * (map->width + 1));
   if (!map->grid[i])
     return (0);
   ft_memcpy(map->grid[i], line, len);
@@ -90,12 +88,11 @@ int cpy_map(t_map *map, char *line, int i) {
   map->grid[i][len + n] = '\0';
   return (1);
 }
-
 int fill_grid(t_map *map, int fd) {
   char *line;
   int i;
+
   i = 0;
-  init_map(map);
   line = get_next_line(fd);
   while (line && !find_map(line)) {
     free(line);
@@ -103,8 +100,8 @@ int fill_grid(t_map *map, int fd) {
   }
   while (line && i < map->height) {
     if (!cpy_map(map, line, i)) {
-      close(fd);
       free(line);
+      close(fd);
       return (0);
     }
     free(line);
@@ -117,56 +114,42 @@ int fill_grid(t_map *map, int fd) {
     return (0);
   return (1);
 }
-
-t_map *load_map(const char *path) {
+t_map load_map(const char *path) {
   int height;
   int width;
   int fd;
-  t_map *map;
+  t_map map;
 
+  init_map(&map);
   if (!count_map(path, &height, &width))
-    return (NULL);
-  map = calloc(sizeof(t_map), 1);
-  if (!map)
-    return (NULL);
-  map->height = height;
-  map->width = width;
-  map->grid = calloc(sizeof(char *), map->height);
-  if (!map->grid)
-    return (free(map), NULL);
+    return (map);
+  map.height = height;
+  map.width = width;
+  map.grid = calloc(map.height, sizeof(char *));
+  if (!map.grid)
+    return (init_map(&map), map);
   fd = open(path, O_RDONLY);
   if (fd == -1)
-    return (free(map->grid), free(map), NULL);
-  if (!fill_grid(map, fd)) {
-    free_map(map);
-    return (NULL);
-  }
+    return (free_map(&map), init_map(&map), map);
+  if (!fill_grid(&map, fd))
+    return (free_map(&map), init_map(&map), map);
   return (map);
 }
-
 int pars_cub(t_cub *cub, char *path) {
   if (!check_extension(path))
     return (write(2, "Error\nMap must have .cub extension\n", 35), 0);
   cub->map = load_map(path);
-  if (!cub->map)
+  if (!cub->map.grid)
     return (write(2, "Error\nCannot load map\n", 22), 0);
-  if (!check_chars(cub->map)) {
-    free_map(cub->map);
-    return (write(2, "Error\nInvalid map characters or borders\n", 40), 0);
-  }
-  if (!find_player(cub->player, cub->map)) {
-    free_map(cub->map);
-    return (write(2, "Error\nNo Player Found\n", 22), 0);
-  }
-  if (!check_map(cub)) {
-    free_map(cub->map);
-    return (write(2, "Error\nNeed closed map\n", 22), 0);
-  }
-  if (!prcs_conf(cub, path)) {
-    free_map(cub->map);
-    return (write(2, "Error\nNo valid conf\n", 20), 0);
-  }
-  printf("%f %f", cub->player->pos_x, cub->player->pos_y);
-  printf("passed");
-  return 1;
+  if (!check_chars(cub->map))
+    return (free_map(&cub->map),
+            write(2, "Error\nInvalid map characters\n", 29), 0);
+  if (!find_player(&cub->player, &cub->map))
+    return (free_map(&cub->map), write(2, "Error\nNo Player Found\n", 22), 0);
+  if (!check_map(cub))
+    return (free_map(&cub->map), write(2, "Error\nNeed closed map\n", 22), 0);
+  if (!prcs_conf(cub, path))
+    return (free_map(&cub->map), free_tex(cub),
+            write(2, "Error\nNo valid conf\n", 20), 0);
+  return (1);
 }

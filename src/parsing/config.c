@@ -77,9 +77,9 @@ int get_rgb(char *line, int *found, t_conf type, t_cub *cub) {
       if (color == -1)
         return (0);
       if (type == cF)
-        cub->map->floor_color = color;
+        cub->map.floor_color = color;
       else if (type == cC)
-        cub->map->ceil_color = color;
+        cub->map.ceil_color = color;
     }
   }
   if (type >= cF)

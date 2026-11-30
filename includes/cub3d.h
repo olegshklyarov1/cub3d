@@ -43,7 +43,24 @@ typedef struct s_player {
 } t_player;
 
 typedef struct s_ray {
-
+  double camera_x;
+  double dir_x;
+  double dir_y;
+  int map_x;
+  int map_y;
+  double side_dist_x;
+  double side_dist_y;
+  double delta_dist_x;
+  double delta_dist_y;
+  double perp_dist;
+  int step_x;
+  int step_y;
+  int side;
+  int line_h;
+  int draw_start;
+  int draw_end;
+  int tex_x;
+  double wall_x;
 } t_ray;
 
 typedef struct s_img {
@@ -71,13 +88,13 @@ typedef struct s_map {
 
 // Main structure to be passed to all functions
 typedef struct s_cub {
-  void *mlx;        // mlx instance pointer
-  void *win;        // mlx window pointer
-  t_img img;        // main screen frame buffer
-  t_map *map;       // parsing and map data
-  t_player *player; // player
-  t_ray ray;        // raycasting map
-  t_tex tex[4];     // north, south, east, west texture assets
+  void *mlx;       // mlx instance pointer
+  void *win;       // mlx window pointer
+  t_img img;       // main screen frame buffer
+  t_map map;       // parsing and map data
+  t_player player; // player
+  t_ray ray;       // raycasting map
+  t_tex tex[4];    // north, south, east, west texture assets
 } t_cub;
 
 // init
@@ -89,18 +106,19 @@ void init_map(t_map *map);
 char *get_next_line(int fd);
 // parsing
 int pars_cub(t_cub *cub, char *path);
-int check_chars(t_map *map);
+int check_chars(t_map map);
 int find_player(t_player *player, t_map *map);
-t_map *load_map(const char *path);
+t_map load_map(const char *path);
 void free_map(t_map *map);
 int count_map(const char *path, int *height, int *width);
-int floodfill(t_map *map, char **tgrid, int x, int y);
-char **dup_grid(t_map *map);
+int floodfill(t_map map, char **tgrid, int x, int y);
+char **dup_grid(t_map map);
 void free_tgrid(char **tgrid, int height);
 int check_map(t_cub *cub);
 int find_map(char *line);
 void free_split(char **split);
 
+void free_tex(t_cub *cub);
 char *cleanN(char *line);
 int prcs_conf(t_cub *cub, char *path);
 #endif

@@ -16,11 +16,11 @@ int check_map(t_cub *cub) {
   tgrid = dup_grid(cub->map);
   if (!tgrid)
     return (0);
-  if (!floodfill(cub->map, tgrid, cub->player->pos_x, cub->player->pos_y)) {
-    free_tgrid(tgrid, cub->map->height);
+  if (!floodfill(cub->map, tgrid, cub->player.pos_x, cub->player.pos_y)) {
+    free_tgrid(tgrid, cub->map.height);
     return (0);
   }
-  free_tgrid(tgrid, cub->map->height);
+  free_tgrid(tgrid, cub->map.height);
   return (1);
 }
 void free_split(char **split) {
@@ -34,15 +34,25 @@ void free_split(char **split) {
   free(split);
 }
 
+void free_tex(t_cub *cub) {
+  int i;
+
+  i = 0;
+  while (i < 4) {
+    free(cub->tex[i].path);
+    cub->tex[i].path = NULL;
+    i++;
+  }
+}
 void save_player(t_map *map, t_player *player, int x, int y) {
   player->pos_x = x;
   player->pos_y = y;
   if (map->grid[y][x] == 'N') {
     player->dir_x = 0;
-    player->dir_y = 1;
+    player->dir_y = -1;
   } else if (map->grid[y][x] == 'S') {
     player->dir_x = 0;
-    player->dir_y = -1;
+    player->dir_y = 1;
   } else if (map->grid[y][x] == 'E') {
     player->dir_x = 1;
     player->dir_y = 0;
@@ -52,7 +62,6 @@ void save_player(t_map *map, t_player *player, int x, int y) {
   }
   map->grid[y][x] = '0';
 }
-
 int find_player(t_player *player, t_map *map) {
   int y;
   int x;
