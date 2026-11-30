@@ -13,12 +13,12 @@
 
 int main(int argc, char **argv) {
   t_cub cub;
-  int ret;
 
   if (argc != 2)
     return (1);
   init_data(&cub);
-  ret = pars_cub(&cub, argv[1]);
+  pars_cub(&cub, argv[1]);
   free_map(&cub.map);
   free_tex(&cub);
+  return 0;
 }
