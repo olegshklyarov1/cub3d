@@ -163,7 +163,7 @@ int pars_cub(t_cub *cub, char *path) {
     free_all(cub);
     return (write(2, "Error\nNo valid conf\n", 20), 0);
   }
-  if (!check_path(cub)) {
+  if (!check_path(*cub)) {
     free_all(cub);
     return (write(2, "Error\nno valid texture\n", 23));
   }

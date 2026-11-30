@@ -117,6 +117,7 @@ void free_tgrid(char **tgrid, int height);
 int check_map(t_cub *cub);
 int find_map(char *line);
 void free_split(char **split);
+int check_path(t_cub cub);
 
 void free_tex(t_cub *cub);
 char *cleanN(char *line);
