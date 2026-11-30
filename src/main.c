@@ -15,47 +15,50 @@
   t_player player;
   cub->player = player;
 }*/
-
-int main() {
+int main(int argc, char **argv) {
   t_cub cub;
+  int ret;
+
+  if (argc != 2)
+    return (1);
   init_data(&cub);
-  pars_cub(&cub, "map.cub");
-  printf("%s", cub.tex[0].path);
-  return 1;
-}
-/*void print_map(t_map *map) {
-  int i;
+  ret = pars_cub(&cub, argv[1]);
+  free_map(&cub.map);
+  free_tex(&cub);
+  return (ret == 1 ? 0 : 1);
+} /*void print_map(t_map *map) {
+   int i;
 
-  i = 0;
-  while (i < map->height) {
-    printf("%s\n", map->grid[i]);
-    i++;
-  }
-}
-int main(void) {
-  t_map *map;
+   i = 0;
+   while (i < map->height) {
+     printf("%s\n", map->grid[i]);
+     i++;
+   }
+ }
+ int main(void) {
+   t_map *map;
 
-  map = load_map("map.cub");
-  if (!map) {
-    printf("Erreur chargement map\n");
-    return (1);
-  }
-  print_map(map);
-  free_map(map);
-  return (0);
-}
+   map = load_map("map.cub");
+   if (!map) {
+     printf("Erreur chargement map\n");
+     return (1);
+   }
+   print_map(map);
+   free_map(map);
+   return (0);
+ }
 
-int main(void) {
-  int height;
-  int width;
+ int main(void) {
+   int height;
+   int width;
 
-  if (!count_map("map.cub", &height, &width)) {
-    printf("Erreur chargement map\n");
-    return (1);
-  }
+   if (!count_map("map.cub", &height, &width)) {
+     printf("Erreur chargement map\n");
+     return (1);
+   }
 
-  printf("Map height : %d\n", height);
-  printf("Map width  : %d\n", width);
+   printf("Map height : %d\n", height);
+   printf("Map width  : %d\n", width);
 
-  return (0);
-}*/
+   return (0);
+ }*/

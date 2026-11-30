@@ -28,6 +28,7 @@ OBJ_DIR		= obj
 
 SRCS		= init/init_data.c\
 					parsing/parse.c\
+					parsing/pars2.c \
 					parsing/check.c\
 					parsing/utils.c\
 					parsing/config.c \

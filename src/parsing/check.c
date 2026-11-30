@@ -45,18 +45,6 @@ int floodfill(t_map map, char **tgrid, int x, int y) {
     return (0);
   return (1);
 }
-int verif_w(int y, int x, t_map *map) {
-  int verif;
-
-  verif = 1;
-  if (y == 0 || y == map->height - 1 || x == 0 || x == map->width - 2) {
-    if (map->grid[y][x] != '1')
-      return (0);
-    else if (map->grid[y][x] != '0' && map->grid[y][x] != '1')
-      return (0);
-  }
-  return (verif);
-}
 
 int check_chars(t_map map) {
   int y;

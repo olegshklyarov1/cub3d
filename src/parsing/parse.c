@@ -56,10 +56,11 @@ int count_map(const char *path, int *height, int *width) {
   close(fd);
   return (1);
 }
+
 void free_map(t_map *map) {
   int y;
 
-  if (!map)
+  if (!map || !map->grid)
     return;
   y = 0;
   while (y < map->height) {
@@ -68,6 +69,8 @@ void free_map(t_map *map) {
   }
   free(map->grid);
   map->grid = NULL;
+  map->height = 0;
+  map->width = 0;
 }
 int cpy_map(t_map *map, char *line, int i) {
   int n;
@@ -138,8 +141,7 @@ t_map load_map(const char *path) {
 
 void free_all(t_cub *cub) {
   free_map(&cub->map);
-  if (cub->tex->path)
-    free_tex(cub);
+  free_tex(cub);
 }
 int pars_cub(t_cub *cub, char *path) {
   if (!check_extension(path))
@@ -165,7 +167,7 @@ int pars_cub(t_cub *cub, char *path) {
   }
   if (!check_path(*cub)) {
     free_all(cub);
-    return (write(2, "Error\nno valid texture\n", 23));
+    return (write(2, "Error\nno valid texture\n", 23), 0);
   }
   return (1);
 }

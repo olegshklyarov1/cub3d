@@ -47,13 +47,26 @@ int verif_form(char *line) {
 }
 
 int conv_color(char **rgb) {
-  int r, g, b, color;
+  int r, g, b, color, i;
+  i = 0;
+  color = 0;
+  while (rgb[color]) {
+    while (rgb[color][i]) {
+      if (i > 2 || !ft_isdigit(rgb[color][i]))
+        return (-1);
+      i++;
+    }
+    if (i == 0)
+      return (-1);
+    i = 0;
+    color++;
+  }
+  if (color != 3)
+    return (-1);
   r = ft_atoi(rgb[0]);
   g = ft_atoi(rgb[1]);
   b = ft_atoi(rgb[2]);
-  if (r > 255 || g > 255 || b > 255)
-    return (-1);
-  if (r < 0 || g < 0 || b < 0)
+  if (r < 0 || r > 255 || g < 0 || g > 255 || b < 0 || b > 255)
     return (-1);
   color = (r << 16) | (g << 8) | b;
   return (color);
@@ -69,6 +82,7 @@ int get_rgb(char *line, int *found, t_conf type, t_cub *cub) {
       line = skip_wspace(line);
       if (verif_form(line))
         return (0);
+      cleanN(line);
       rgb = ft_split(line, ',');
       if (!rgb)
         return (0);
@@ -145,6 +159,8 @@ int prcs_conf(t_cub *cub, char *path) {
     line = get_next_line(fd);
   }
   free(line);
+  while ((line = get_next_line(fd)))
+    free(line);
   close(fd);
   if (verif_conf(found) || id == -1)
     return (0);
