@@ -11,10 +11,6 @@
 /* ************************************************************************** */
 #include "../includes/cub3d.h"
 
-/*void init(t_cub *cub) {
-  t_player player;
-  cub->player = player;
-}*/
 int main(int argc, char **argv) {
   t_cub cub;
   int ret;
@@ -25,40 +21,4 @@ int main(int argc, char **argv) {
   ret = pars_cub(&cub, argv[1]);
   free_map(&cub.map);
   free_tex(&cub);
-
-} /*void print_map(t_map *map) {
-   int i;
-
-   i = 0;
-   while (i < map->height) {
-     printf("%s\n", map->grid[i]);
-     i++;
-   }
- }
- int main(void) {
-   t_map *map;
-
-   map = load_map("map.cub");
-   if (!map) {
-     printf("Erreur chargement map\n");
-     return (1);
-   }
-   print_map(map);
-   free_map(map);
-   return (0);
- }
-
- int main(void) {
-   int height;
-   int width;
-
-   if (!count_map("map.cub", &height, &width)) {
-     printf("Erreur chargement map\n");
-     return (1);
-   }
-
-   printf("Map height : %d\n", height);
-   printf("Map width  : %d\n", width);
-
-   return (0);
- }*/
+}
