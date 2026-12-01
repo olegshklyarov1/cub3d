@@ -6,7 +6,7 @@
 /*   By: olshklya <olshklya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 17:43:00 by olshklya          #+#    #+#             */
-/*   Updated: 2026/12/01 14:40:17 by olshklya         ###   ########.fr       */
+/*   Updated: 2026/12/01 15:11:39 by olshklya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,11 +107,6 @@ typedef struct s_cub {
   t_tex tex[4];    // north, south, east, west texture assets
 } t_cub;
 
-// init
-
-void init_data(t_cub *cub);
-void init_img(t_img *img);
-void init_map(t_map *map);
 // gnl
 char *get_next_line(int fd);
 // parsing
