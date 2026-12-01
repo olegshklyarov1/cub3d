@@ -6,7 +6,7 @@
 /*   By: olshklya <olshklya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 17:43:00 by olshklya          #+#    #+#             */
-/*   Updated: 2026/12/01 15:11:39 by olshklya         ###   ########.fr       */
+/*   Updated: 2026/12/01 15:14:50 by olshklya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -133,6 +133,7 @@ int prcs_conf(t_cub *cub, char *path);
 void	init_data(t_cub *cub);
 void	init_img(t_img *img);
 int		init_mlx(t_cub *cub);
+void init_map(t_map *map);
 void	setup_hooks(t_cub *cub);
 int		init_textures(t_cub *cub);
 void	free_textures(t_cub *cub);
