@@ -6,7 +6,7 @@
 /*   By: olshklya <olshklya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:42:31 by olshklya          #+#    #+#             */
-/*   Updated: 2026/11/24 15:19:21 by olshklya         ###   ########.fr       */
+/*   Updated: 2026/12/01 14:36:09 by olshklya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,9 @@ void	free_textures(t_cub *cub)
 	{
 		if (cub->tex[i].img.img_ptr)
 			mlx_destroy_image(cub->mlx, cub->tex[i].img.img_ptr);
+		cub->tex[i].img.img_ptr = NULL;
 		free(cub->tex[i].path);
+		cub->tex[i].path = NULL;
 		i++;
 	}
 }

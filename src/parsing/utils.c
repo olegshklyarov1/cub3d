@@ -56,24 +56,31 @@ void free_tex(t_cub *cub) {
     i++;
   }
 }
-void save_player(t_map *map, t_player *player, int x, int y) {
-  player->pos_x = x;
-  player->pos_y = y;
-  if (map->grid[y][x] == 'N') {
-    player->dir_x = 0;
-    player->dir_y = -1;
-  } else if (map->grid[y][x] == 'S') {
-    player->dir_x = 0;
-    player->dir_y = 1;
-  } else if (map->grid[y][x] == 'E') {
-    player->dir_x = 1;
-    player->dir_y = 0;
-  } else if (map->grid[y][x] == 'W') {
-    player->dir_x = -1;
-    player->dir_y = 0;
-  }
-  map->grid[y][x] = '0';
+
+static void	set_dir(t_player *p, char c)
+{
+	p->dir_x = 0.0;
+	p->dir_y = 0.0;
+	if (c == 'N')
+		p->dir_y = -1.0;
+	else if (c == 'S')
+		p->dir_y = 1.0;
+	else if (c == 'E')
+		p->dir_x = 1.0;
+	else if (c == 'W')
+		p->dir_x = -1.0;
+	p->plane_x = -p->dir_y * 0.66;
+	p->plane_y = p->dir_x * 0.66;
 }
+
+void	save_player(t_map *map, t_player *player, int x, int y)
+{
+	player->pos_x = x + 0.5;
+	player->pos_y = y + 0.5;
+	set_dir(player, map->grid[y][x]);
+	map->grid[y][x] = '0';
+}
+
 int find_player(t_player *player, t_map *map) {
   int y;
   int x;

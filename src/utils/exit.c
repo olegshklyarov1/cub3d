@@ -2,6 +2,7 @@
 
 void	clean_exit(t_cub *cub, int code)
 {
+	free_map(&cub->map);
 	free_textures(cub);
 	if (cub->img.img_ptr)
 		mlx_destroy_image(cub->mlx, cub->img.img_ptr);

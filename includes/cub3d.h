@@ -6,24 +6,13 @@
 /*   By: olshklya <olshklya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 17:43:00 by olshklya          #+#    #+#             */
-/*   Updated: 2026/11/24 15:45:34 by olshklya         ###   ########.fr       */
+/*   Updated: 2026/12/01 14:40:17 by olshklya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_H
-#define CUB3D_H
+# define CUB3D_H
 
-#include "../libft/libft.h"
-#include "../mlx/mlx.h"
-#include <fcntl.h>
-#include <math.h>
-#include <stdlib.h>
-#include <unistd.h>
-// debug
-#include <stdio.h>
-
-#define WIN_W 1280
-#define WIN_H 720
 # include <stdlib.h>
 # include <stdio.h>
 # include <unistd.h>
@@ -32,6 +21,10 @@
 # include "../libft/libft.h"
 # include "../mlx/mlx.h"
 
+#define WIN_W 1280
+#define WIN_H 720
+# define MOVE_SPEED	0.05
+# define ROT_SPEED	0.03
 # define WIN_W 1280
 # define WIN_H 720
 # define KEY_ESC	65307
@@ -94,27 +87,6 @@ typedef struct s_tex {
   int width;
   int height;
 } t_tex;
-typedef struct s_ray
-{
-	double	camera_x;
-	double	dir_x;
-	double	dir_y;
-	int	map_x;
-	int	map_y;
-	double	side_dist_x;
-	double	side_dist_y;
-	double	delta_dist_x;
-	double	delta_dist_y;
-	double	perp_dist;
-	int	step_x;
-	int	step_y;
-	int	side;
-	int	line_h;
-	int	draw_start;
-	int	draw_end;
-	int tex_x;
-	double	wall_x;
-}	t_ray;
 
 typedef struct s_map {
   char **grid;
@@ -160,13 +132,11 @@ int check_path(t_cub cub);
 void free_tex(t_cub *cub);
 char *cleanN(char *line);
 int prcs_conf(t_cub *cub, char *path);
-#endif
 
 //init
 
 void	init_data(t_cub *cub);
 void	init_img(t_img *img);
-void	init_ray(t_ray *ray);
 int		init_mlx(t_cub *cub);
 void	setup_hooks(t_cub *cub);
 int		init_textures(t_cub *cub);
@@ -178,5 +148,12 @@ int		close_window(t_cub *cub);
 int		render(t_cub *cub);
 void	put_pixel(t_img *img, int x, int y, int color);
 void	clean_exit(t_cub *cub, int code);
+
+void	raycast(t_cub *cub);
+void	run_dda(t_cub *cub);
+void	compute_line(t_ray *r);
+void	draw_column(t_cub *cub, int x);
+void	draw_background(t_cub *cub);
+void	update_player(t_cub *cub);
 
 #endif
