@@ -6,7 +6,7 @@
 #    By: olshklya <olshklya@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/03 17:31:09 by olshklya          #+#    #+#              #
-#    Updated: 2026/12/01 14:42:59 by olshklya         ###   ########.fr        #
+#    Updated: 2026/12/09 14:29:08 by olshklya         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -44,6 +44,7 @@ SRCS		= 		parsing/parse.c\
 					raycast/raycast.c \
 					raycast/draw.c \
 					raycast/move.c \
+					raycast/texture.c \
 
 SRC			= $(addprefix $(SRC_DIR)/, $(SRCS))
 OBJ			= $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))

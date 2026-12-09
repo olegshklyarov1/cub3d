@@ -6,7 +6,7 @@
 /*   By: olshklya <olshklya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 15:43:03 by olshklya          #+#    #+#             */
-/*   Updated: 2026/12/01 14:59:08 by olshklya         ###   ########.fr       */
+/*   Updated: 2026/12/09 14:38:37 by olshklya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,9 @@
 void	put_pixel(t_img *img, int x, int y, int color)
 {
 	char	*dst;
-
+	
+	if (x < 0 || x >= WIN_W || y < 0 || y >= WIN_H)
+		return ;
 	dst = img->addr + y * img->line_len + x * (img->bpp / 8);
 	*(unsigned int *)dst = color;
 }

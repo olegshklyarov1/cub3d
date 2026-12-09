@@ -6,7 +6,7 @@
 /*   By: olshklya <olshklya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:26:53 by olshklya          #+#    #+#             */
-/*   Updated: 2026/12/01 14:27:31 by olshklya         ###   ########.fr       */
+/*   Updated: 2026/12/09 14:38:53 by olshklya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,6 +74,7 @@ void	raycast(t_cub *cub)
 		init_step_y(&cub->ray, &cub->player);
 		run_dda(cub);
 		compute_line(&cub->ray);
+		compute_tex_x(cub);
 		draw_column(cub, x);
 		x++;
 	}

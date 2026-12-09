@@ -6,34 +6,45 @@
 /*   By: olshklya <olshklya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:30:17 by olshklya          #+#    #+#             */
-/*   Updated: 2026/12/01 14:30:19 by olshklya         ###   ########.fr       */
+/*   Updated: 2026/12/09 14:29:49 by olshklya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/cub3d.h"
-#include "../../includes/color.h"
 
-static int	get_wall_color(t_ray *r)
+static int	get_tex_color(t_tex *tex, int x, int y)
 {
-	if (r->side == 0 && r->step_x > 0)
-		return (WALL_WE);
-	if (r->side == 0)
-		return (WALL_EA);
-	if (r->step_y > 0)
-		return (WALL_NO);
-	return (WALL_SO);
+	char	*src;
+
+	if (x < 0)
+		x = 0;
+	if (x >= tex->width)
+		x = tex->width - 1;
+	if (y < 0)
+		y = 0;
+	if (y >= tex->height)
+		y = tex->height - 1;
+	src = tex->img.addr + y * tex->img.line_len + x * (tex->img.bpp / 8);
+	return (*(unsigned int *)src);
 }
 
 void	draw_column(t_cub *cub, int x)
 {
-	int	y;
-	int	color;
+	t_ray	*r;
+	t_tex	*tex;
+	double	step;
+	double	tex_pos;
+	int		y;
 
-	color = get_wall_color(&cub->ray);
-	y = cub->ray.draw_start;
-	while (y <= cub->ray.draw_end)
+	r = &cub->ray;
+	tex = &cub->tex[get_tex_index(r)];
+	step = (double)tex->height / r->line_h;
+	tex_pos = (r->draw_start - WIN_H / 2 + r->line_h / 2) * step;
+	y = r->draw_start;
+	while (y <= r->draw_end)
 	{
-		put_pixel(&cub->img, x, y, color);
+		put_pixel(&cub->img, x, y, get_tex_color(tex, r->tex_x, (int)tex_pos));
+		tex_pos += step;
 		y++;
 	}
 }

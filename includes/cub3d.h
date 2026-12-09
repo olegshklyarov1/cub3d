@@ -6,7 +6,7 @@
 /*   By: olshklya <olshklya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 17:43:00 by olshklya          #+#    #+#             */
-/*   Updated: 2026/12/01 15:14:50 by olshklya         ###   ########.fr       */
+/*   Updated: 2026/12/09 14:28:53 by olshklya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -151,5 +151,8 @@ void	compute_line(t_ray *r);
 void	draw_column(t_cub *cub, int x);
 void	draw_background(t_cub *cub);
 void	update_player(t_cub *cub);
+int		get_tex_index(t_ray *r);
+void	compute_tex_x(t_cub *cub);
+
 
 #endif
