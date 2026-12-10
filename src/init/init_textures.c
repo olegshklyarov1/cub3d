@@ -14,8 +14,8 @@
 
 static int	load_tex(t_cub *cub, t_tex *tex)
 {
-	tex->img.img_ptr = mlx_xpm_file_to_image(cub->mlx, tex->path,
-			&tex->width, &tex->height);
+	tex->img.img_ptr = mlx_xpm_file_to_image(cub->mlx, tex->path, &tex->width,
+			&tex->height);
 	if (!tex->img.img_ptr)
 		return (1);
 	tex->img.addr = mlx_get_data_addr(tex->img.img_ptr, &tex->img.bpp,
@@ -23,6 +23,14 @@ static int	load_tex(t_cub *cub, t_tex *tex)
 	if (!tex->img.addr)
 		return (1);
 	return (0);
+}
+
+void	init_tex(t_tex *tex)
+{
+	init_img(&tex->img);
+	tex->path = NULL;
+	tex->width = 0;
+	tex->height = 0;
 }
 
 int	init_textures(t_cub *cub)
