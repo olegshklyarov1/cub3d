@@ -6,7 +6,7 @@
 #    By: olshklya <olshklya@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/03 17:31:09 by olshklya          #+#    #+#              #
-#    Updated: 2026/12/09 14:29:08 by olshklya         ###   ########.fr        #
+#    Updated: 2026/12/13 18:55:46 by olshklya         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -31,6 +31,9 @@ SRCS		= 		parsing/parse.c\
 					parsing/check.c\
 					parsing/utils.c\
 					parsing/config.c \
+					parsing/config2.c \
+					parsing/config3.c \
+					parsing/utils2.c \
 					gnl/get_next_line.c\
 					gnl/get_next_line_utils.c\
 					main.c \

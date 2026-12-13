@@ -6,7 +6,7 @@
 /*   By: olshklya <olshklya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 17:43:00 by olshklya          #+#    #+#             */
-/*   Updated: 2026/12/09 14:28:53 by olshklya         ###   ########.fr       */
+/*   Updated: 2026/12/13 18:52:37 by olshklya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -179,6 +179,7 @@ void			init_data(t_cub *cub);
 void			init_img(t_img *img);
 int				init_mlx(t_cub *cub);
 void			init_map(t_map *map);
+void			init_tex(t_tex *tex);
 void			setup_hooks(t_cub *cub);
 int				init_textures(t_cub *cub);
 void			free_textures(t_cub *cub);

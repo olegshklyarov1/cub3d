@@ -6,11 +6,9 @@
 /*   By: olshklya <olshklya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 15:43:47 by olshklya          #+#    #+#             */
-/*   Updated: 2026/12/01 15:05:18 by olshklya         ###   ########.fr       */
+/*   Updated: 2026/12/13 18:53:24 by olshklya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-#include "../includes/cub3d.h"
 
 #include "../includes/cub3d.h"
 
