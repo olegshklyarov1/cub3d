@@ -24,6 +24,6 @@ void	compute_tex_x(t_cub *cub)
 		r->wall_x = cub->player.pos_x + r->perp_dist * r->dir_x;
 	r->wall_x -= floor(r->wall_x);
 	r->tex_x = (int)(r->wall_x * tex->width);
-	if ((r->side == 0 && r->dir_x > 0) || (r->side == 1 && r->dir_y < 0))
+	if ((r->side == 0 && r->dir_x < 0) || (r->side == 1 && r->dir_y > 0))
 		r->tex_x = tex->width - r->tex_x - 1;
 }
