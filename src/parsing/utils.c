@@ -69,16 +69,3 @@ int	check_map(t_cub *cub)
 	free_tgrid(tgrid, cub->map.height);
 	return (valid);
 }
-
-void	free_tex(t_cub *cub)
-{
-	int	i;
-
-	i = 0;
-	while (i < 4)
-	{
-		free(cub->tex[i].path);
-		cub->tex[i].path = NULL;
-		i++;
-	}
-}

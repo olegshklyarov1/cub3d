@@ -38,7 +38,7 @@ t_map	load_map(const char *path)
 		return (map);
 	map.height = height;
 	map.width = width;
-	map.grid = calloc(map.height, sizeof(char *));
+	map.grid = ft_calloc(map.height, sizeof(char *));
 	if (!map.grid)
 		return (init_map(&map), map);
 	fd = open(path, O_RDONLY);

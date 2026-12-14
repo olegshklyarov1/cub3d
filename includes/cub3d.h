@@ -6,7 +6,7 @@
 /*   By: olshklya <olshklya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 17:43:00 by olshklya          #+#    #+#             */
-/*   Updated: 2026/12/13 18:52:37 by olshklya         ###   ########.fr       */
+/*   Updated: 2026/12/14 15:54:07 by olshklya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@
 # define KEY_D 100
 # define KEY_LEFT 65361
 # define KEY_RIGHT 65363
+# define MARGIN 0.02
 
 typedef enum e_dir
 {
@@ -171,7 +172,6 @@ int				find_player(t_player *player, t_map *map);
 char			*clean_n(char *line);
 int				check_map(t_cub *cub);
 void			free_split(char **split);
-void			free_tex(t_cub *cub);
 
 //init
 

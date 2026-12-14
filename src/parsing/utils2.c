@@ -3,7 +3,7 @@
 void	free_all(t_cub *cub)
 {
 	free_map(&cub->map);
-	free_tex(cub);
+	free_textures(cub);
 }
 
 void	free_split(char **split)

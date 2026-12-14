@@ -6,7 +6,7 @@
 /*   By: olshklya <olshklya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:38:17 by olshklya          #+#    #+#             */
-/*   Updated: 2026/12/01 14:40:27 by olshklya         ###   ########.fr       */
+/*   Updated: 2026/12/14 15:57:38 by olshklya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,11 +31,17 @@ static int	is_free(t_cub *cub, double x, double y)
 static void	try_move(t_cub *cub, double dx, double dy)
 {
 	t_player	*p;
-
+	float		margin_x = MARGIN;
+	float		margin_y = MARGIN;
+	
+	if (dx < 0)
+		margin_x = -MARGIN;
+	if (dy < 0)
+		margin_y = -MARGIN;
 	p = &cub->player;
-	if (is_free(cub, p->pos_x + dx, p->pos_y))
+	if (is_free(cub, p->pos_x + dx + margin_x, p->pos_y))
 		p->pos_x += dx;
-	if (is_free(cub, p->pos_x, p->pos_y + dy))
+	if (is_free(cub, p->pos_x, p->pos_y + dy + margin_y))
 		p->pos_y += dy;
 }
 

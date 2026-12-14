@@ -16,7 +16,7 @@ char	**dup_grid(t_map map)
 	int		y;
 
 	y = 0;
-	copy = calloc(map.height, sizeof(char *));
+	copy = ft_calloc(map.height, sizeof(char *));
 	if (!copy)
 		return (NULL);
 	while (y < map.height)
