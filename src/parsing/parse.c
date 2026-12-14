@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parse.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mguilber <mguilber@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/14 17:41:05 by mguilber          #+#    #+#             */
+/*   Updated: 2026/12/14 17:53:58 by mguilber         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../../includes/cub3d.h"
 
 int	fill_grid(t_map *map, int fd)
@@ -41,7 +53,7 @@ t_map	load_map(const char *path)
 	map.grid = ft_calloc(map.height, sizeof(char *));
 	if (!map.grid)
 		return (init_map(&map), map);
-	fd = open(path, O_RDONLY);
+	fd = open(path, O_RDWR);
 	if (fd == -1)
 		return (free_map(&map), init_map(&map), map);
 	if (!fill_grid(&map, fd))

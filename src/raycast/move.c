@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   move.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: olshklya <olshklya@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mguilber <mguilber@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:38:17 by olshklya          #+#    #+#             */
-/*   Updated: 2026/12/14 15:57:38 by olshklya         ###   ########.fr       */
+/*   Updated: 2026/12/14 17:44:40 by mguilber         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,9 +31,11 @@ static int	is_free(t_cub *cub, double x, double y)
 static void	try_move(t_cub *cub, double dx, double dy)
 {
 	t_player	*p;
-	float		margin_x = MARGIN;
-	float		margin_y = MARGIN;
-	
+	float		margin_x;
+	float		margin_y;
+
+	margin_x = MARGIN;
+	margin_y = MARGIN;
 	if (dx < 0)
 		margin_x = -MARGIN;
 	if (dy < 0)
